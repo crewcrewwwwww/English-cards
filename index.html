@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5eee5">
+  <meta name="theme-color" content="#111318">
   <title>English Cards</title>
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="styles.css">
@@ -13,7 +13,6 @@
     <div><div class="eyebrow">YOUR LITTLE ENGLISH SPACE</div><h1>English Cards <span>✿</span></h1></div>
     <button class="icon-btn" id="backupBtn" title="Экспорт слов">↗</button>
   </header>
-
   <main>
     <section class="view active" id="homeView">
       <div class="welcome panel">
@@ -34,7 +33,6 @@
       </div>
       <div class="tip panel"><span>☕</span><div><b>Маленький совет</b><p class="muted">Лучше повторять по 5–10 слов регулярно, чем пытаться выучить всё сразу.</p></div></div>
     </section>
-
     <section class="view" id="addView">
       <div class="section-head"><h2>Новое слово</h2><p class="muted">Добавь слово в свою коллекцию</p></div>
       <form id="wordForm" class="panel form-panel">
@@ -49,12 +47,15 @@
         <p class="tiny muted" id="scanStatus">Распознавание текста использует Tesseract.js и требует интернет при первой загрузке.</p>
       </form>
     </section>
-
     <section class="view" id="studyView">
       <div class="section-head"><h2>Карточки</h2><p class="muted" id="studyCounter">Твоя коллекция</p></div>
+      <div class="direction-switch">
+        <button class="direction active" data-study-direction="en-ru">EN → RU</button>
+        <button class="direction" data-study-direction="ru-en">RU → EN</button>
+      </div>
       <div class="filter-row"><select id="studyFolder"></select><button class="text-btn" id="shuffleBtn">Перемешать ↝</button></div>
       <div class="flashcard panel" id="flashcard">
-        <div class="card-top"><span class="eyebrow">ENGLISH WORD</span><span id="cardIndex" class="counter">0 / 0</span></div>
+        <div class="card-top"><span class="eyebrow" id="cardDirectionLabel">ENGLISH WORD</span><span id="cardIndex" class="counter">0 / 0</span></div>
         <div id="cardPhoto" class="card-photo hidden"></div>
         <div class="card-word" id="cardWord">Пока нет слов</div>
         <div class="card-transcription" id="cardTranscription"></div>
@@ -67,21 +68,23 @@
       <div class="review-actions hidden" id="reviewActions"><button class="secondary-btn" id="againBtn">↻ Повторить</button><button class="primary-btn" id="knownBtn">✓ Знаю</button></div>
       <div class="empty-note hidden" id="studyEmpty">Добавь несколько слов, чтобы начать повторение.</div>
     </section>
-
     <section class="view" id="quizView">
-      <div class="section-head"><h2>Проверка знаний</h2><p class="muted">Выбери режим и потренируйся</p></div>
-      <div class="mode-switch"><button class="mode active" data-mode="choice">Выбрать перевод</button><button class="mode" data-mode="write">Написать слово</button></div>
+      <div class="section-head"><h2>Проверка знаний</h2><p class="muted">Выбери направление и потренируйся</p></div>
+      <div class="direction-switch">
+        <button class="direction active" data-quiz-direction="en-ru">EN → RU</button>
+        <button class="direction" data-quiz-direction="ru-en">RU → EN</button>
+      </div>
+      <div class="mode-switch"><button class="mode active" data-mode="choice">Выбрать ответ</button><button class="mode" data-mode="write">Написать ответ</button></div>
       <div class="panel quiz-panel">
         <div class="quiz-meta"><span class="eyebrow" id="quizModeLabel">ВЫБЕРИ ПРАВИЛЬНЫЙ ОТВЕТ</span><span id="quizProgress" class="counter"></span></div>
         <h2 id="quizPrompt">Добавь слова, чтобы начать тест</h2>
         <div id="choiceOptions" class="options"></div>
-        <div id="writeArea" class="hidden"><input id="typedAnswer" placeholder="Введи английское слово" autocomplete="off"><button class="primary-btn" id="checkWrite">Проверить</button></div>
+        <div id="writeArea" class="hidden"><input id="typedAnswer" placeholder="Введи перевод" autocomplete="off"><button class="primary-btn" id="checkWrite">Проверить</button></div>
         <p id="quizFeedback" class="feedback"></p>
         <button class="secondary-btn hidden" id="nextQuestion">Следующее слово →</button>
       </div>
       <div class="tip panel"><span>✧</span><div><b>Не страшно ошибаться</b><p class="muted">Ошибочные слова попадут в повторение.</p></div></div>
     </section>
-
     <section class="view" id="foldersView">
       <div class="section-head"><h2>Мои наборы</h2><p class="muted">Разложи слова по темам</p></div>
       <form id="folderForm" class="panel folder-create"><input id="newFolder" placeholder="Название новой папки" required><button class="primary-btn">＋</button></form>
@@ -89,7 +92,6 @@
       <div class="section-head"><h2>Все слова</h2></div>
       <div id="wordList" class="word-list"></div>
     </section>
-
     <section class="view" id="progressView">
       <div class="section-head"><h2>Твой прогресс</h2><p class="muted">Каждое слово — маленькая победа</p></div>
       <div class="panel progress-panel"><div class="progress-ring" id="progressRing"><strong id="progressPercent">0%</strong></div><h3>Выученные слова</h3><p class="muted" id="progressText">Пока всё впереди — добавь первое слово!</p></div>
@@ -98,7 +100,6 @@
       <button class="danger-btn full" id="importBtn">Импортировать резервную копию</button><input type="file" id="importFile" accept="application/json" class="hidden">
     </section>
   </main>
-
   <nav class="bottom-nav">
     <button class="nav-item active" data-view="homeView"><span>⌂</span>Главная</button>
     <button class="nav-item" data-view="studyView"><span>▢</span>Карточки</button>

@@ -6,6 +6,8 @@ let data = loadData();
 let currentCards = [];
 let cardPos = 0;
 let quizMode = "choice";
+let studyDirection = "en-ru";
+let quizDirection = "en-ru";
 let quizWord = null;
 let quizAnswered = false;
 let photoData = null;
@@ -113,11 +115,14 @@ function showCard() {
   $("reviewActions").classList.add("hidden");
   $("speechFeedback").textContent = "";
   if (!word) return;
-  $("cardWord").textContent = word.en;
-  $("cardTranscription").textContent = word.trans || "";
-  $("cardTranslation").textContent = word.ru;
+  const forward = studyDirection === "en-ru";
+  $("cardDirectionLabel").textContent = forward ? "ENGLISH WORD" : "РУССКИЙ ПЕРЕВОД";
+  $("cardWord").textContent = forward ? word.en : word.ru;
+  $("cardTranscription").textContent = forward ? (word.trans || "") : "РУССКИЙ ПЕРЕВОД";
+  $("cardTranslation").textContent = forward ? word.ru : word.en;
   $("cardExample").textContent = word.example || "";
   $("cardAnswer").classList.add("hidden");
+  $("revealBtn").textContent = forward ? "Показать перевод" : "Показать английское слово";
   $("revealBtn").classList.remove("hidden");
   $("cardPhoto").classList.toggle("hidden", !word.photo);
   $("cardPhoto").innerHTML = word.photo ? `<img src="${word.photo}" alt="Иллюстрация">` : "";
@@ -158,7 +163,11 @@ function newQuestion() {
   $("quizFeedback").textContent = "";
   $("quizFeedback").className = "feedback";
   $("nextQuestion").classList.add("hidden");
-  $("quizPrompt").textContent = quizMode === "choice" ? quizWord.en : `Как будет «${quizWord.ru}» по-английски?`;
+  const forward = quizDirection === "en-ru";
+  $("quizPrompt").textContent = quizMode === "choice"
+    ? (forward ? quizWord.en : quizWord.ru)
+    : (forward ? `Как будет «${quizWord.en}» по-русски?` : `Как будет «${quizWord.ru}» по-английски?`);
+  $("typedAnswer").placeholder = forward ? "Введи перевод на русском" : "Введи английское слово";
   $("choiceOptions").classList.toggle("hidden", quizMode !== "choice");
   $("writeArea").classList.toggle("hidden", quizMode !== "write");
   $("typedAnswer").value = "";
@@ -166,7 +175,7 @@ function newQuestion() {
     const wrong = data.words.filter(word => word.id !== quizWord.id).sort(() => Math.random() - 0.5).slice(0, 3);
     const options = [quizWord, ...wrong].sort(() => Math.random() - 0.5);
     $("choiceOptions").innerHTML = options.map(word =>
-      `<button class="option" data-answer="${safeText(word.id)}">${safeText(word.ru)}</button>`
+      `<button class="option" data-answer="${safeText(word.id)}">${safeText(forward ? word.ru : word.en)}</button>`
     ).join("");
     document.querySelectorAll("[data-answer]").forEach(button => button.addEventListener("click", () => answerChoice(button)));
   }
@@ -191,7 +200,8 @@ function answerChoice(button) {
     const right = document.querySelector(`[data-answer="${CSS.escape(quizWord.id)}"]`);
     if (right) right.classList.add("correct");
   }
-  finishQuestion(correct, correct ? "Верно! Отличная работа." : "Правильный ответ: " + quizWord.ru);
+  const rightAnswer = quizDirection === "en-ru" ? quizWord.ru : quizWord.en;
+  finishQuestion(correct, correct ? "Верно! Отличная работа." : "Правильный ответ: " + rightAnswer);
 }
 function exportData() {
   const file = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
@@ -278,6 +288,17 @@ function init() {
     }
   });
 
+  document.querySelectorAll("[data-study-direction]").forEach(button => button.addEventListener("click", () => {
+    studyDirection = button.dataset.studyDirection;
+    document.querySelectorAll("[data-study-direction]").forEach(item => item.classList.toggle("active", item === button));
+    showCard();
+  }));
+  document.querySelectorAll("[data-quiz-direction]").forEach(button => button.addEventListener("click", () => {
+    quizDirection = button.dataset.quizDirection;
+    document.querySelectorAll("[data-quiz-direction]").forEach(item => item.classList.toggle("active", item === button));
+    newQuestion();
+  }));
+
   $("studyFolder").addEventListener("change", setupStudy);
   $("shuffleBtn").addEventListener("click", () => {
     currentCards.sort(() => Math.random() - 0.5);
@@ -320,8 +341,10 @@ function init() {
   }));
   $("checkWrite").addEventListener("click", () => {
     if (quizAnswered || !quizWord) return;
-    const correct = $("typedAnswer").value.trim().toLowerCase() === quizWord.en.toLowerCase();
-    finishQuestion(correct, correct ? "Правильно!" : "Правильный ответ: " + quizWord.en);
+    const expected = quizDirection === "en-ru" ? quizWord.ru : quizWord.en;
+    const entered = $("typedAnswer").value.trim().toLowerCase();
+    const correct = entered === expected.toLowerCase();
+    finishQuestion(correct, correct ? "Правильно!" : "Правильный ответ: " + expected);
   });
   $("typedAnswer").addEventListener("keydown", event => { if (event.key === "Enter") $("checkWrite").click(); });
   $("nextQuestion").addEventListener("click", newQuestion);
