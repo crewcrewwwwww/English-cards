@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5eee5">
+  <title>English Cards</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">YOUR LITTLE ENGLISH SPACE</div><h1>English Cards <span>✿</span></h1></div>
+    <button class="icon-btn" id="backupBtn" title="Экспорт слов">↗</button>
+  </header>
+
+  <main>
+    <section class="view active" id="homeView">
+      <div class="welcome panel">
+        <div><p class="eyebrow">ПОНЕМНОГУ КАЖДЫЙ ДЕНЬ</p><h2>Слова, которые<br>останутся с тобой.</h2><p class="muted">Добавляй, повторяй и замечай свой прогресс.</p></div>
+        <div class="flower">✿</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat panel"><span>Всего слов</span><strong id="totalStat">0</strong><small>в твоей коллекции</small></div>
+        <div class="stat panel"><span>Знаю</span><strong id="knownStat">0</strong><small>отмечено выученными</small></div>
+        <div class="stat panel"><span>На повторение</span><strong id="reviewStat">0</strong><small>пора освежить</small></div>
+      </div>
+      <div class="section-head"><h2>С чего начнём?</h2></div>
+      <div class="action-grid">
+        <button class="action-card" data-go="addView"><b>＋</b><span>Добавить слово</span><small>Вручную или с фото</small></button>
+        <button class="action-card" data-go="studyView"><b>▢</b><span>Карточки</span><small>Вспоминай перевод</small></button>
+        <button class="action-card" data-go="quizView"><b>✎</b><span>Проверка</span><small>Мини-тесты</small></button>
+        <button class="action-card" data-go="foldersView"><b>▤</b><span>Мои наборы</span><small>Слова по темам</small></button>
+      </div>
+      <div class="tip panel"><span>☕</span><div><b>Маленький совет</b><p class="muted">Лучше повторять по 5–10 слов регулярно, чем пытаться выучить всё сразу.</p></div></div>
+    </section>
+
+    <section class="view" id="addView">
+      <div class="section-head"><h2>Новое слово</h2><p class="muted">Добавь слово в свою коллекцию</p></div>
+      <form id="wordForm" class="panel form-panel">
+        <label>Английское слово<input id="english" required placeholder="например, curious" autocomplete="off"></label>
+        <label>Перевод<input id="translation" required placeholder="любопытный"></label>
+        <label>Транскрипция <span class="optional">необязательно</span><input id="transcription" placeholder="/ˈkjʊəriəs/"></label>
+        <label>Пример предложения <span class="optional">необязательно</span><textarea id="example" rows="2" placeholder="I'm curious about the world."></textarea></label>
+        <label>Папка<select id="wordFolder"></select></label>
+        <label>Картинка <span class="optional">необязательно</span><input id="photo" type="file" accept="image/*" capture="environment"></label>
+        <div id="photoPreview" class="photo-preview hidden"></div>
+        <div class="button-row"><button type="button" class="secondary-btn" id="scanBtn">◎ Распознать текст с фото</button><button class="primary-btn" type="submit">Сохранить слово</button></div>
+        <p class="tiny muted" id="scanStatus">Распознавание текста использует Tesseract.js и требует интернет при первой загрузке.</p>
+      </form>
+    </section>
+
+    <section class="view" id="studyView">
+      <div class="section-head"><h2>Карточки</h2><p class="muted" id="studyCounter">Твоя коллекция</p></div>
+      <div class="filter-row"><select id="studyFolder"></select><button class="text-btn" id="shuffleBtn">Перемешать ↝</button></div>
+      <div class="flashcard panel" id="flashcard">
+        <div class="card-top"><span class="eyebrow">ENGLISH WORD</span><span id="cardIndex" class="counter">0 / 0</span></div>
+        <div id="cardPhoto" class="card-photo hidden"></div>
+        <div class="card-word" id="cardWord">Пока нет слов</div>
+        <div class="card-transcription" id="cardTranscription"></div>
+        <div class="speech-actions"><button class="sound-btn" id="speakBtn">🔊 Прослушать</button><button class="sound-btn" id="listenBtn">🎙 Произнести</button></div><p id="speechFeedback" class="tiny muted"></p>
+        <div id="cardAnswer" class="card-answer hidden">
+          <div class="answer-line"></div><h3 id="cardTranslation"></h3><p id="cardExample"></p>
+        </div>
+        <button class="primary-btn reveal-btn" id="revealBtn">Показать перевод</button>
+      </div>
+      <div class="review-actions hidden" id="reviewActions"><button class="secondary-btn" id="againBtn">↻ Повторить</button><button class="primary-btn" id="knownBtn">✓ Знаю</button></div>
+      <div class="empty-note hidden" id="studyEmpty">Добавь несколько слов, чтобы начать повторение.</div>
+    </section>
+
+    <section class="view" id="quizView">
+      <div class="section-head"><h2>Проверка знаний</h2><p class="muted">Выбери режим и потренируйся</p></div>
+      <div class="mode-switch"><button class="mode active" data-mode="choice">Выбрать перевод</button><button class="mode" data-mode="write">Написать слово</button></div>
+      <div class="panel quiz-panel">
+        <div class="quiz-meta"><span class="eyebrow" id="quizModeLabel">ВЫБЕРИ ПРАВИЛЬНЫЙ ОТВЕТ</span><span id="quizProgress" class="counter"></span></div>
+        <h2 id="quizPrompt">Добавь слова, чтобы начать тест</h2>
+        <div id="choiceOptions" class="options"></div>
+        <div id="writeArea" class="hidden"><input id="typedAnswer" placeholder="Введи английское слово" autocomplete="off"><button class="primary-btn" id="checkWrite">Проверить</button></div>
+        <p id="quizFeedback" class="feedback"></p>
+        <button class="secondary-btn hidden" id="nextQuestion">Следующее слово →</button>
+      </div>
+      <div class="tip panel"><span>✧</span><div><b>Не страшно ошибаться</b><p class="muted">Ошибочные слова попадут в повторение.</p></div></div>
+    </section>
+
+    <section class="view" id="foldersView">
+      <div class="section-head"><h2>Мои наборы</h2><p class="muted">Разложи слова по темам</p></div>
+      <form id="folderForm" class="panel folder-create"><input id="newFolder" placeholder="Название новой папки" required><button class="primary-btn">＋</button></form>
+      <div id="folderList" class="folder-list"></div>
+      <div class="section-head"><h2>Все слова</h2></div>
+      <div id="wordList" class="word-list"></div>
+    </section>
+
+    <section class="view" id="progressView">
+      <div class="section-head"><h2>Твой прогресс</h2><p class="muted">Каждое слово — маленькая победа</p></div>
+      <div class="panel progress-panel"><div class="progress-ring" id="progressRing"><strong id="progressPercent">0%</strong></div><h3>Выученные слова</h3><p class="muted" id="progressText">Пока всё впереди — добавь первое слово!</p></div>
+      <div class="panel progress-breakdown"><div><span>Всего слов</span><b id="pTotal">0</b></div><div><span>Знаю</span><b id="pKnown">0</b></div><div><span>На повторение</span><b id="pReview">0</b></div><div><span>Папок</span><b id="pFolders">0</b></div></div>
+      <button class="secondary-btn full" id="exportBtn">Скачать резервную копию слов</button>
+      <button class="danger-btn full" id="importBtn">Импортировать резервную копию</button><input type="file" id="importFile" accept="application/json" class="hidden">
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="homeView"><span>⌂</span>Главная</button>
+    <button class="nav-item" data-view="studyView"><span>▢</span>Карточки</button>
+    <button class="nav-item" data-view="quizView"><span>✎</span>Тест</button>
+    <button class="nav-item" data-view="foldersView"><span>▤</span>Слова</button>
+    <button class="nav-item" data-view="progressView"><span>♡</span>Прогресс</button>
+  </nav>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
