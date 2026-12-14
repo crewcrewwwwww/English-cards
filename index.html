@@ -30,6 +30,7 @@
         <button class="action-card" data-go="studyView"><b>▢</b><span>Карточки</span><small>Вспоминай перевод</small></button>
         <button class="action-card" data-go="quizView"><b>✎</b><span>Проверка</span><small>Мини-тесты</small></button>
         <button class="action-card" data-go="foldersView"><b>▤</b><span>Мои наборы</span><small>Слова по темам</small></button>
+        <button class="action-card" data-go="grammarView"><b>✧</b><span>Грамматика</span><small>Правила и примеры</small></button>
       </div>
       <div class="tip panel"><span>☕</span><div><b>Маленький совет</b><p class="muted">Лучше повторять по 5–10 слов регулярно, чем пытаться выучить всё сразу.</p></div></div>
     </section>
@@ -70,6 +71,7 @@
     </section>
     <section class="view" id="quizView">
       <div class="section-head"><h2>Проверка знаний</h2><p class="muted">Выбери направление и потренируйся</p></div>
+      <label class="quiz-filter-label">Тема заданий<select id="quizTopic"><option value="*">Слова — все наборы</option></select></label>
       <div class="direction-switch">
         <button class="direction active" data-quiz-direction="en-ru">EN → RU</button>
         <button class="direction" data-quiz-direction="ru-en">RU → EN</button>
@@ -92,6 +94,16 @@
       <div class="section-head word-list-head"><h2 id="wordListTitle">Все слова</h2><button id="showAllWords" class="text-btn hidden">Показать все</button></div>
       <div id="wordList" class="word-list"></div>
     </section>
+    <section class="view" id="grammarView">
+      <div class="section-head"><h2>Грамматика</h2><p class="muted">Правила, таблицы, примеры и перевод</p></div>
+      <div class="grammar-intro panel"><b>Учимся по темам</b><p class="muted">Открой тему, прочитай объяснение, посмотри примеры и переходи к упражнениям.</p></div>
+      <div id="grammarList" class="grammar-list"></div>
+    </section>
+    <section class="view" id="grammarDetailView">
+      <button class="text-btn grammar-back" id="grammarBack">← Все темы</button>
+      <div id="grammarContent"></div>
+      <button class="primary-btn full" id="grammarPractice">Потренироваться по этой теме →</button>
+    </section>
     <section class="view" id="progressView">
       <div class="section-head"><h2>Твой прогресс</h2><p class="muted">Каждое слово — маленькая победа</p></div>
       <div class="panel progress-panel"><div class="progress-ring" id="progressRing"><strong id="progressPercent">0%</strong></div><h3>Выученные слова</h3><p class="muted" id="progressText">Пока всё впереди — добавь первое слово!</p></div>
@@ -105,6 +117,7 @@
     <button class="nav-item" data-view="studyView"><span>▢</span>Карточки</button>
     <button class="nav-item" data-view="quizView"><span>✎</span>Тест</button>
     <button class="nav-item" data-view="foldersView"><span>▤</span>Слова</button>
+    <button class="nav-item" data-view="grammarView"><span>✧</span>Грамматика</button>
     <button class="nav-item" data-view="progressView"><span>♡</span>Прогресс</button>
   </nav>
   <div id="toast" class="toast"></div>
