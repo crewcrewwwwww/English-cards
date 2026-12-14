@@ -8,6 +8,8 @@ let cardPos = 0;
 let quizMode = "choice";
 let studyDirection = "en-ru";
 let quizDirection = "en-ru";
+let selectedFolder = "*";
+let singleWordMode = false;
 let quizWord = null;
 let quizAnswered = false;
 let photoData = null;
@@ -39,10 +41,10 @@ function safeText(value) {
     "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
   })[ch]);
 }
-function showView(viewId) {
+function showView(viewId, resetStudy = true) {
   document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === viewId));
   document.querySelectorAll(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.view === viewId));
-  if (viewId === "studyView") setupStudy();
+  if (viewId === "studyView" && resetStudy) { singleWordMode = false; setupStudy(); }
   if (viewId === "quizView") newQuestion();
 }
 function fillFolderSelects() {
@@ -65,19 +67,33 @@ function renderStats() {
 function renderFolders() {
   $("folderList").innerHTML = data.folders.map(folder => {
     const count = data.words.filter(word => word.folder === folder).length;
-    return `<div class="folder-row"><div><b>▤ ${safeText(folder)}</b><small>${count} слов</small></div></div>`;
+    return `<button class="folder-row folder-button" data-folder-open="${safeText(folder)}"><div><b>▤ ${safeText(folder)}</b><small>${count} слов</small></div><span>Открыть →</span></button>`;
   }).join("");
+  document.querySelectorAll("[data-folder-open]").forEach(button => button.addEventListener("click", () => {
+    selectedFolder = button.dataset.folderOpen;
+    renderWords();
+    $("wordListTitle").textContent = selectedFolder;
+    $("showAllWords").classList.remove("hidden");
+    document.querySelector("#wordList").scrollIntoView({behavior:"smooth", block:"start"});
+  }));
 }
 function renderWords() {
-  $("wordList").innerHTML = data.words.length ? data.words.map(word =>
-    `<div class="word-row"><div><b>${safeText(word.en)}</b><small>${safeText(word.ru)} · ${safeText(word.folder)}</small></div><button data-delete="${safeText(word.id)}">Удалить</button></div>`
-  ).join("") : '<p class="muted">Здесь пока пусто.</p>';
+  const words = selectedFolder === "*" ? data.words : data.words.filter(word => word.folder === selectedFolder);
+  $("wordList").innerHTML = words.length ? words.map(word =>
+    `<div class="word-row"><button class="word-open" data-word-open="${safeText(word.id)}"><b>${safeText(word.en)}</b><small>${safeText(word.ru)} · ${safeText(word.trans || "транскрипция не добавлена")}</small></button><button data-delete="${safeText(word.id)}">Удалить</button></div>`
+  ).join("") : '<p class="muted">В этой папке пока нет слов.</p>';
+  document.querySelectorAll("[data-word-open]").forEach(button => button.addEventListener("click", () => {
+    const word = data.words.find(item => item.id === button.dataset.wordOpen);
+    if (!word) return;
+    singleWordMode = true;
+    currentCards = [word]; cardPos = 0;
+    showView("studyView", false); showCard();
+  }));
   document.querySelectorAll("[data-delete]").forEach(button => {
     button.addEventListener("click", () => {
       if (!confirm("Удалить это слово?")) return;
       data.words = data.words.filter(word => word.id !== button.dataset.delete);
-      save();
-      toast("Слово удалено");
+      save(); renderAll(); toast("Слово удалено");
     });
   });
 }
@@ -103,6 +119,8 @@ function renderAll() {
 function setupStudy() {
   const folder = $("studyFolder").value || "*";
   currentCards = data.words.filter(word => folder === "*" || word.folder === folder);
+  for (let i = currentCards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [currentCards[i], currentCards[j]] = [currentCards[j], currentCards[i]]; }
+  singleWordMode = false;
   cardPos = 0;
   showCard();
 }
@@ -118,7 +136,7 @@ function showCard() {
   const forward = studyDirection === "en-ru";
   $("cardDirectionLabel").textContent = forward ? "ENGLISH WORD" : "РУССКИЙ ПЕРЕВОД";
   $("cardWord").textContent = forward ? word.en : word.ru;
-  $("cardTranscription").textContent = forward ? (word.trans || "") : "РУССКИЙ ПЕРЕВОД";
+  $("cardTranscription").textContent = word.trans ? (forward ? word.trans : `Транскрипция английского: ${word.trans}`) : "";
   $("cardTranslation").textContent = forward ? word.ru : word.en;
   $("cardExample").textContent = word.example || "";
   $("cardAnswer").classList.add("hidden");
@@ -137,15 +155,15 @@ function nextCard(known) {
     if (!known) original.missed = (original.missed || 0) + 1;
   }
   save();
-  currentCards = data.words.filter(item => $("studyFolder").value === "*" || item.folder === $("studyFolder").value);
+  if (singleWordMode) { singleWordMode = false; setupStudy(); return; }
   cardPos = currentCards.length ? (cardPos + 1) % currentCards.length : 0;
   showCard();
 }
-function speakWord(text) {
+function speakWord(text, language = "en-US") {
   if (!("speechSynthesis" in window)) { toast("Озвучивание не поддерживается"); return; }
   speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "en-US";
+  utterance.lang = language;
   utterance.rate = 0.85;
   speechSynthesis.speak(utterance);
 }
@@ -301,7 +319,7 @@ function init() {
 
   $("studyFolder").addEventListener("change", setupStudy);
   $("shuffleBtn").addEventListener("click", () => {
-    currentCards.sort(() => Math.random() - 0.5);
+    for (let i = currentCards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [currentCards[i], currentCards[j]] = [currentCards[j], currentCards[i]]; }
     cardPos = 0;
     showCard();
   });
@@ -315,7 +333,7 @@ function init() {
   $("againBtn").addEventListener("click", () => nextCard(false));
   $("speakBtn").addEventListener("click", () => {
     const word = currentCards[cardPos];
-    if (word) speakWord(word.en);
+    if (word) speakWord(studyDirection === "en-ru" ? word.en : word.ru, studyDirection === "en-ru" ? "en-US" : "ru-RU");
   });
   $("listenBtn").addEventListener("click", () => {
     const word = currentCards[cardPos];
@@ -359,6 +377,7 @@ function init() {
     save();
     toast("Папка создана");
   });
+  $("showAllWords").addEventListener("click", () => { selectedFolder = "*"; $("wordListTitle").textContent = "Все слова"; $("showAllWords").classList.add("hidden"); renderWords(); });
   $("exportBtn").addEventListener("click", exportData);
   $("backupBtn").addEventListener("click", exportData);
   $("importBtn").addEventListener("click", () => $("importFile").click());
