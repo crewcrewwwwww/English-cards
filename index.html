@@ -78,7 +78,7 @@
       </div>
       <div class="mode-switch"><button class="mode active" data-mode="choice">Выбрать ответ</button><button class="mode" data-mode="write">Написать ответ</button></div>
       <div class="panel quiz-panel">
-        <div class="quiz-meta"><span class="eyebrow" id="quizModeLabel">ВЫБЕРИ ПРАВИЛЬНЫЙ ОТВЕТ</span><span id="quizProgress" class="counter"></span></div>
+        <div class="quiz-meta"><div><span class="eyebrow" id="quizModeLabel">ВЫБЕРИ ПРАВИЛЬНЫЙ ОТВЕТ</span><span id="quizProgress" class="counter"></span></div><button type="button" class="help-btn" id="quizHelpBtn" aria-label="Подсказка по теме" title="Подсказка">?</button></div>
         <h2 id="quizPrompt">Добавь слова, чтобы начать тест</h2>
         <div id="choiceOptions" class="options"></div>
         <div id="writeArea" class="hidden"><input id="typedAnswer" placeholder="Введи перевод" autocomplete="off"><button class="primary-btn" id="checkWrite">Проверить</button></div>
@@ -120,6 +120,12 @@
     <button class="nav-item" data-view="grammarView"><span>✧</span>Грамматика</button>
     <button class="nav-item" data-view="progressView"><span>♡</span>Прогресс</button>
   </nav>
+  <div id="quizHelpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="quizHelpTitle">
+    <div class="modal-card"><button class="modal-close" type="button" data-close-modal="quizHelpModal" aria-label="Закрыть">×</button><p class="eyebrow">ПОДСКАЗКА</p><h2 id="quizHelpTitle">Краткое правило</h2><div id="quizHelpContent" class="modal-content"></div><button class="primary-btn full" type="button" data-close-modal="quizHelpModal">Понятно</button></div>
+  </div>
+  <div id="wordLookupModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lookupWordTitle">
+    <div class="modal-card"><button class="modal-close" type="button" data-close-modal="wordLookupModal" aria-label="Закрыть">×</button><p class="eyebrow">СЛОВО В КОНТЕКСТЕ</p><h2 id="lookupWordTitle">Слово</h2><p id="lookupWordTranslation" class="lookup-translation"></p><p id="lookupWordContext" class="muted"></p><label class="lookup-edit-label">Мой перевод <input id="lookupCustomTranslation" placeholder="Уточни перевод, если нужно"></label><button class="primary-btn full" id="addLookupWord" type="button">＋ Добавить в словарик</button></div>
+  </div>
   <div id="toast" class="toast"></div>
   <script src="app.js"></script>
 </body>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "english-cards-v6";
+const CACHE_NAME = "english-cards-v7";
 const FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES)));

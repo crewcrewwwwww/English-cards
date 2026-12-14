@@ -47,7 +47,7 @@ const GRAMMAR = [
  {id:"pronouns",title:"Pronouns — местоимения",sub:"Личные, притяжательные, возвратные и указательные",body:`<p><b>Личные:</b> I, you, he, she, it, we, they — я, ты/вы, он, она, оно, мы, они. В роли дополнения: me, you, him, her, it, us, them.</p><p><b>Притяжательные:</b> my/mine, your/yours, his, her/hers, its, our/ours, their/theirs. Перед существительным: <i>my book</i>; самостоятельно: <i>the book is mine</i>.</p><p><b>Возвратные:</b> myself, yourself, himself, herself, itself, ourselves, yourselves, themselves.</p><p><b>Указательные:</b> this/these — этот/эти; that/those — тот/те.</p>`}
 ];
 const GRAMMAR_QUESTIONS = {
- modals:[['You ___ wear a seat belt. It is the law.','must','must','mustn’t','needn’t','could'],['You ___ smoke here. It is forbidden.','mustn’t','mustn’t','don’t have to','couldn’t','needn’t'],['Yesterday I ___ work late.','had to','had to','must','have to','should'],['You ___ have bought any bread; we had enough.','needn’t','needn’t','mustn’t','should','had to'],['She ___ be at home; the lights are on.','must','must','has to','mustn’t','need'],['We ___ meet at 9; it was arranged.','are to','are to','mustn’t','can','would']],
+ modals:[['You ___ wear a seat belt. It is the law.','must','must','mustn’t','needn’t','could'],['You ___ smoke here. It is forbidden.','mustn’t','mustn’t','don’t have to','couldn’t','needn’t'],['Yesterday I ___ work late.','had to','had to','must','have to','should'],['You ___ have bought any bread; we had enough.','needn’t','needn’t','mustn’t','should','had to'],['She ___ be at home; the lights are on.','must','must','has to','mustn’t','need'],['We ___ meet at 9; it was arranged.','are to','are to','mustn’t','can','would'],['I ___ swim when I was five.','could','could','can','may','must'],['___ I open the window?','May','May','Must','Should','Need'],['You ___ take an umbrella. It may rain.','should','should','mustn’t','can’t','needn’t'],['He ___ be in the office; his car is outside.','must','must','has to','mustn’t','need'],['She ___ come tomorrow; it is not necessary.','doesn’t have to','doesn’t have to','mustn’t','shouldn’t','couldn’t'],['They ___ finish the project by Friday; the deadline is fixed.','have to','have to','can','might','would'],['The train ___ leave at 7 according to the timetable.','is to','is to','mustn’t','could','would'],['You ___ have told me earlier.','should','should','must','can','may'],['He ___ have forgotten about the meeting.','might','might','mustn’t','should','has to'],['You ___ touch that wire. It is dangerous.','mustn’t','mustn’t','needn’t','don’t have to','could'],['I ___ go to the dentist yesterday.','had to','had to','must','have to','will have to'],['We ___ be able to help you next week.','will','will','would','had','are'],['___ you help me, please?','Could','Could','Must','Need','Shall'],['You ___ worry. Everything is ready.','needn’t','needn’t','mustn’t','couldn’t','should']],
  tenses:[['She ___ to work every day.','goes','goes','is going','go','has gone'],['Look! It ___ .','is raining','is raining','rains','rain','has rain'],['I ___ this film already.','have seen','have seen','saw','see','had see'],['They ___ to London last year.','went','went','go','have gone','were go']],
  passive:[['The room ___ every day.','is cleaned','is cleaned','cleans','cleaned','is cleaning'],['The letter ___ yesterday.','was sent','was sent','is sent','sent','has send'],['The work must ___ today.','be finished','be finished','finished','is finished','being finished']],
  conditionals:[['If water reaches 100°C, it ___.','boils','boils','will boil','boiled','would boil'],['If it rains, we ___ at home.','will stay','will stay','stayed','would stay','stay yesterday']],
@@ -56,8 +56,62 @@ const GRAMMAR_QUESTIONS = {
  articles:[['I saw ___ elephant at the zoo.','an','an','a','the','—'],['___ sun is bright today.','The','The','A','An','—']],
  prepositions:[['The lesson starts ___ 9 o’clock.','at','at','in','on','by'],['My birthday is ___ May.','in','in','on','at','by']],
  comparison:[['This test is ___ than the last one.','easier','easier','easy','easiest','more easy'],['She is ___ student in the group.','the best','the best','better','good','best']],
- pronouns:[['This is Anna. ___ is my friend.','She','She','Her','Hers','He'],['This book is ___. I bought it.','mine','mine','my','me','I']]
+ pronouns:[['This is Anna. ___ is my friend.','She','She','Her','Hers','He'],['This book is ___. I bought it.','mine','mine','my','me','I']],
+
+ tenses:[['They ___ dinner when I called.','were having','were having','had','have','are having'],['By the time we arrived, the film ___.','had started','had started','starts','has started','will start'],['I ___ here since 2022.','have lived','have lived','lived','am living','will live'],['This time tomorrow, I ___ to Helsinki.','will be travelling','will be travelling','travel','have travelled','travelled']],
+ passive:[['English ___ in many countries.','is spoken','is spoken','speaks','spoke','is speaking'],['The computers ___ tomorrow.','will be repaired','will be repaired','repair','repaired','will repair'],['The emails have ___ already.','been sent','been sent','sent','be sent','being sent'],['The building ___ in 1990.','was built','was built','built','is building','has build']],
+ conditionals:[['If I ___ time, I will help you.','have','have','had','will have','would have'],['If I were you, I ___ apologise.','would','would','will','am','have'],['If they had left earlier, they ___ the train.','would have caught','would have caught','will catch','caught','would catch'],['If you heat water, it ___.','boils','boils','will boiled','would boil','boiled']],
+ reported:[['He said, “I will call.” → He said he ___ call.','would','would','will','can','has'],['She asked, “Do you work here?” → She asked if I ___ there.','worked','worked','work','am working','will work'],['“We have finished,” they said. → They said they ___ finished.','had','had','have','will have','are'],['He asked, “Where do you live?” → He asked where I ___.','lived','lived','do live','did I live','live']],
+ gerund:[['Would you mind ___ the door?','opening','opening','to open','open','opened'],['I hope ___ you soon.','to see','to see','seeing','see','saw'],['She is interested in ___ languages.','learning','learning','learn','to learn','learned'],['They avoided ___ about the problem.','talking','talking','to talk','talk','talked']],
+ articles:[['She is ___ engineer.','an','an','a','the','—'],['I usually have ___ breakfast at 8.','—','—','a','an','the'],['Can you close ___ door, please?','the','the','a','an','—'],['He bought ___ new laptop yesterday.','a','a','an','the','—']],
+ prepositions:[['The meeting is ___ Monday.','on','on','at','in','by'],['She was born ___ 2005.','in','in','at','on','by'],['I am interested ___ programming.','in','in','on','at','for'],['He is good ___ mathematics.','at','at','in','on','for']],
+ comparison:[['My bag is ___ than yours.','heavier','heavier','heavy','heaviest','more heavy'],['This is the ___ day of my life.','best','best','better','good','well'],['A train is usually ___ than a bus.','faster','faster','fast','fastest','more fast'],['This task is ___ difficult than the last one.','less','less','least','little','few']],
+ pronouns:[['Please give the book to ___.','me','me','I','my','mine'],['That is not your pen. It is ___.','hers','hers','her','she','herself'],['The children made the cake ___.','themselves','themselves','their','them','they'],['This is ___ house.','our','our','ours','us','we']]
+
 };
+
+
+const QUICK_HINTS = {
+ modals: `<p><b>Must</b> — сильная необходимость или уверенный вывод. <i>You must study.</i> — Ты должен заниматься.</p><p><b>Have to</b> — необходимость из-за обстоятельств/правил: <i>I had to work.</i> — Мне пришлось работать.</p><p><b>Mustn't</b> — запрещено. <b>Needn't / don't have to</b> — нет необходимости.</p><p><b>Be to</b> — план, договорённость, расписание или приказ. В прошлом: <b>had to / was to</b>; в будущем: <b>will have to</b>.</p><p><b>Can</b> — умение/возможность; <b>could</b> — умение в прошлом или вежливая просьба; <b>may/might</b> — разрешение/возможность; <b>should/ought to</b> — совет.</p><p>После большинства модальных глаголов ставится начальная форма без <b>to</b>: <i>She can swim.</i> Вопрос — модальный глагол перед подлежащим; отрицание — с <b>not</b>.</p>`,
+ tenses: `<p><b>Simple</b> — факт/привычка; <b>Continuous</b> — процесс; <b>Perfect</b> — результат к моменту; <b>Perfect Continuous</b> — длительность до момента.</p><p>Present: am/is/are, have/has. Past: was/were, had, V2. Future: will + начальная форма.</p><p>Маркеры времени помогают, но ориентируйся прежде всего на смысл предложения.</p>`,
+ passive: `<p><b>Passive Voice = форма to be + V3.</b> Время меняет форму be: <i>is done</i> (Present), <i>was done</i> (Past), <i>will be done</i> (Future), <i>has been done</i> (Present Perfect).</p><p>Исполнителя можно назвать через <b>by</b>. После модального глагола: <b>modal + be + V3</b>.</p>`,
+ conditionals: `<p><b>Zero:</b> If + Present, Present — общий факт.</p><p><b>First:</b> If + Present, will + V1 — реальное будущее.</p><p><b>Second:</b> If + Past, would + V1 — маловероятная/воображаемая ситуация.</p><p><b>Third:</b> If + Past Perfect, would have + V3 — нереальное прошлое.</p><p>В обычной if-части не ставим will.</p>`,
+ reported: `<p>В косвенной речи часто происходит сдвиг времени назад: Present → Past, will → would, can → could, may → might.</p><p>В косвенном вопросе порядок слов прямой: <i>He asked where I lived.</i> Не используем вопросительную инверсию.</p>`,
+ gerund: `<p><b>Gerund = V-ing</b> как существительное: <i>I enjoy reading.</i> После enjoy, avoid, finish обычно V-ing.</p><p><b>Infinitive = to + V1.</b> После want, decide, hope обычно to + V1: <i>She decided to leave.</i></p>`,
+ articles: `<p><b>a/an</b> — один предмет, упоминается впервые; <b>the</b> — конкретный/уже известный предмет; без артикля — часто множественное число или неисчисляемое в общем значении.</p><p><b>An</b> ставится перед гласным звуком, а не просто буквой.</p>`,
+ prepositions: `<p><b>At</b> — точное время: at 9; <b>on</b> — дни и даты: on Monday; <b>in</b> — месяцы, годы, сезоны и части дня: in May, in 2026, in the morning.</p><p>У многих глаголов и выражений предлог нужно запоминать вместе со словом.</p>`,
+ comparison: `<p>Короткие прилагательные: <b>-er / -est</b> (small — smaller — the smallest). Длинные: <b>more / the most</b>.</p><p>После сравнительной степени часто ставим <b>than</b>. Исключения: good — better — best; bad — worse — worst.</p>`,
+ pronouns: `<p><b>Подлежащее:</b> I, he, she, we, they. <b>Дополнение:</b> me, him, her, us, them.</p><p><b>Притяжательное перед существительным:</b> my book; самостоятельно: the book is mine.</p><p>Возвратные: myself, yourself, himself и т. д.</p>`
+};
+
+const QUICK_TRANSLATIONS = {
+ "you":"ты; вы", "must":"должен; обязан (по смыслу предложения)", "wear":"носить; надевать", "seat":"сиденье; место", "belt":"ремень", "it":"это; он/она/оно", "is":"есть; является", "the":"определённый артикль", "law":"закон", "smoke":"курить; дым", "here":"здесь", "forbidden":"запрещённый", "yesterday":"вчера", "work":"работать; работа", "late":"поздно; допоздна", "needn't":"не нужно; нет необходимости", "needn’t":"не нужно; нет необходимости", "bought":"купил(а) (buy — bought — bought)", "any":"какой-либо; сколько-нибудь", "bread":"хлеб", "enough":"достаточно", "she":"она", "be":"быть", "at":"в; у; около", "home":"дома; дом", "lights":"огни; свет", "are":"есть; находятся", "on":"на; включён", "we":"мы", "meet":"встречаться", "was":"был; была", "arranged":"договорились; организовали", "mustn't":"нельзя; запрещено", "mustn’t":"нельзя; запрещено", "don't":"не (вспомогательный глагол)", "don’t":"не (вспомогательный глагол)", "have":"иметь; должен (в have to)", "to":"частица инфинитива; в", "could":"мог; мог бы", "should":"следует; стоило бы", "can":"мочь; уметь", "may":"можно; возможно", "might":"возможно; мог бы", "has":"имеет", "had":"имел; пришлось (в had to)", "will":"будет; вспомогательный глагол будущего", "able":"способный", "allowed":"разрешённый", "should've":"следовало бы", "should’ve":"следовало бы", "shouldn't":"не следует", "shouldn’t":"не следует", "done":"сделанный; выполненный", "go":"идти; ехать", "leave":"уходить; оставлять", "call":"звонить; вызывать", "doctor":"врач", "hurry":"торопиться", "plenty":"много; достаточно", "time":"время", "open":"открывать", "window":"окно", "take":"брать", "umbrella":"зонт", "rain":"дождь; идти (о дожде)", "office":"офис; кабинет", "car":"машина", "outside":"снаружи", "come":"приходить", "tomorrow":"завтра", "necessary":"необходимый", "finish":"заканчивать", "project":"проект", "deadline":"срок сдачи", "fixed":"установленный; фиксированный", "train":"поезд", "leave":"уходить; отправляться", "timetable":"расписание", "earlier":"раньше", "forgotten":"забыл (forget — forgot — forgotten)", "meeting":"встреча; собрание", "touch":"трогать; прикасаться", "wire":"провод", "dangerous":"опасный", "dentist":"стоматолог", "next":"следующий", "week":"неделя", "help":"помогать; помощь", "please":"пожалуйста", "everything":"всё", "ready":"готовый", "i":"я", "swim":"плавать", "when":"когда", "five":"пять", "window":"окно", "umbrella":"зонт", "may":"можно; возможно", "he":"он", "his":"его", "car":"машина", "outside":"снаружи", "they":"они", "project":"проект", "by":"к; к сроку; посредством", "friday":"пятница", "according":"согласно", "train":"поезд", "timetable":"расписание", "earlier":"раньше", "told":"сказал; сообщил", "me":"мне; меня", "about":"о; об", "meeting":"встреча; собрание", "that":"тот; что", "wire":"провод", "touch":"трогать", "everything":"всё", "already":"уже", "film":"фильм", "arrived":"прибыли; приехали", "started":"начался", "since":"с; начиная с", "lived":"жил(а)", "here":"здесь", "tomorrow":"завтра", "travelling":"путешествовать; ехать", "english":"английский язык", "spoken":"на котором говорят", "countries":"страны", "emails":"электронные письма", "sent":"отправленный", "building":"здание", "built":"построенный", "water":"вода", "reaches":"достигает", "rains":"идёт дождь", "stay":"оставаться", "home":"дома", "were":"были", "having":"есть; проводить (время)", "if":"если", "time":"время", "help":"помогать", "you":"ты; вы", "apologise":"извиняться", "caught":"поймал; успел на (транспорт)", "heat":"нагревать", "boils":"кипит", "enjoy":"наслаждаться", "books":"книги", "decided":"решила; решил", "early":"рано", "mind":"возражать; разум", "opening":"открытие; открывая", "hope":"надеяться", "see":"видеть", "interested":"заинтересованный", "learning":"изучение; обучение", "languages":"языки", "avoided":"избегал", "talking":"разговор; разговаривать", "elephant":"слон", "sun":"солнце", "bright":"яркий", "lesson":"урок", "starts":"начинается", "o’clock":"часов", "birthday":"день рождения", "may":"май; можно (по контексту)", "test":"тест", "last":"последний; прошлый", "easier":"легче", "student":"студент", "group":"группа", "this":"это; этот", "anna":"Анна", "friend":"друг", "book":"книга", "mine":"мой; моя; моё (самостоятельно)", "bought":"купил(а)"
+};
+let lookupCurrentWord = "";
+function renderInteractiveSentence(sentence) {
+  return safeText(sentence).replace(/[A-Za-z]+(?:['’][A-Za-z]+)?/g, token => `<button type="button" class="sentence-word" data-lookup-word="${safeText(token)}">${token}</button>`);
+}
+function showWordLookup(rawWord) {
+  const word = rawWord.toLowerCase().replace(/[.,!?;:()[\]{}]/g, "");
+  lookupCurrentWord = word;
+  const existing = data.words.find(item => item.en.toLowerCase() === word);
+  const translation = existing?.ru || QUICK_TRANSLATIONS[word] || "Перевод пока не добавлен. Можно сохранить слово в словарик и заполнить перевод вручную.";
+  $("lookupWordTitle").textContent = rawWord;
+  $("lookupWordTranslation").textContent = translation;
+  $("lookupWordContext").textContent = "Перевод показан с учётом значения слова в этом предложении, если оно есть в мини-словаре. Можешь уточнить его ниже.";
+  $("lookupCustomTranslation").value = existing?.ru || (QUICK_TRANSLATIONS[word] ? QUICK_TRANSLATIONS[word] : "");
+  $("addLookupWord").textContent = existing ? "✓ Уже в словарике" : "＋ Добавить в словарик";
+  $("addLookupWord").disabled = !!existing;
+  $("wordLookupModal").classList.remove("hidden");
+}
+function openQuizHint() {
+  const value = $("quizTopic").value || "*";
+  const id = value.startsWith("grammar:") ? value.slice(8) : "";
+  const topic = GRAMMAR.find(item => item.id === id);
+  $("quizHelpTitle").textContent = topic ? topic.title : "Как выполнять задание";
+  $("quizHelpContent").innerHTML = topic ? (QUICK_HINTS[id] || "<p>Открой раздел грамматики, чтобы посмотреть подробное правило.</p>") : "<p>В этом тесте проверяются слова из выбранного набора. Нажми на английское или русское слово в задании, чтобы посмотреть перевод. Чтобы сменить тему, воспользуйся списком «Тема заданий».</p>";
+  $("quizHelpModal").classList.remove("hidden");
+}
 
 function copy(value) { return JSON.parse(JSON.stringify(value)); }
 function loadData() {
@@ -248,7 +302,7 @@ function newQuestion() {
     grammarQuestion = bank[Math.floor(Math.random()*bank.length)]; quizAnswered = false; quizWord = null;
     $("quizProgress").textContent = "Грамматика · " + (GRAMMAR.find(t=>t.id===topic)?.title || topic);
     $("quizFeedback").textContent = ""; $("quizFeedback").className = "feedback"; $("nextQuestion").classList.add("hidden");
-    $("quizPrompt").textContent = grammarQuestion[0]; $("choiceOptions").classList.remove("hidden"); $("writeArea").classList.add("hidden");
+    $("quizPrompt").innerHTML = renderInteractiveSentence(grammarQuestion[0]); $("choiceOptions").classList.remove("hidden"); $("writeArea").classList.add("hidden");
     const opts = grammarQuestion.slice(1).sort(()=>Math.random()-.5);
     $("choiceOptions").innerHTML = opts.map((option,i)=>`<button class="option" data-grammar-answer="${safeText(option)}">${safeText(option)}</button>`).join("");
     document.querySelectorAll("[data-grammar-answer]").forEach(button=>button.addEventListener("click",()=>{
@@ -329,6 +383,19 @@ function init() {
   $("grammarBack").addEventListener("click",()=>showView("grammarView",false));
   $("grammarPractice").addEventListener("click",startGrammarPractice);
   $("quizTopic").addEventListener("change",()=>{quizTopicMode=$("quizTopic").value;newQuestion();});
+  $("quizHelpBtn").addEventListener("click", openQuizHint);
+  document.querySelectorAll("[data-close-modal]").forEach(button => button.addEventListener("click", () => $(button.dataset.closeModal).classList.add("hidden")));
+  ["quizHelpModal","wordLookupModal"].forEach(id => $(id).addEventListener("click", event => { if (event.target.id === id) $(id).classList.add("hidden"); }));
+  $("quizPrompt").addEventListener("click", event => { const word = event.target.closest("[data-lookup-word]"); if (word) showWordLookup(word.dataset.lookupWord); });
+  $("addLookupWord").addEventListener("click", () => {
+    if (!lookupCurrentWord || data.words.some(item => item.en.toLowerCase() === lookupCurrentWord)) return;
+    const folder = "Из упражнений";
+    if (!data.folders.includes(folder)) data.folders.push(folder);
+    const ru = $("lookupCustomTranslation").value.trim() || $("lookupWordTranslation").textContent;
+    if (ru.startsWith("Перевод пока")) { toast("Впиши перевод слова перед добавлением"); $("lookupCustomTranslation").focus(); return; }
+    data.words.push({id:makeId(),en:lookupCurrentWord,ru,trans:"",example:grammarQuestion?.[0] || "",folder,photo:null,known:false,seen:0,missed:0});
+    save(); fillFolderSelects(); fillQuizTopics(); $("wordLookupModal").classList.add("hidden"); toast("Добавлено в набор «Из упражнений»");
+  });
 
   $("wordForm").addEventListener("submit", event => {
     event.preventDefault();
